@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.medicalcentre.Controllers.CreateVisitController"
+            style="-fx-background-color: #b8edb4;">
+
+   <top>
+      <Label text="Utwórz nową wizytę" BorderPane.alignment="CENTER">
+         <font>
+            <Font name="System Bold" size="32.0"/>
+         </font>
+         <padding>
+            <Insets top="30" bottom="30"/>
+         </padding>
+      </Label>
+   </top>
+
+   <center>
+      <GridPane hgap="20" vgap="15" alignment="TOP_CENTER">
+         <padding>
+            <Insets top="20" bottom="50" left="100" right="100"/>
+         </padding>
+
+         <!-- Pacjent -->
+         <Label text="Wybierz pacjenta:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+         <ComboBox fx:id="pickPatient" prefHeight="25.0" maxWidth="300" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+         <!-- Nowy pacjent -->
+         <Button fx:id="newPatient" text="Utwórz nowego pacjenta" maxWidth="150" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+         <!-- Specjalizacja -->
+         <Label text="Wybierz specjalizację:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+         <ComboBox fx:id="pickSpeciality" prefHeight="25.0" maxWidth="300" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+         <!-- Realizator -->
+         <Label text="Wybierz realizatora wizyty:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+         <ComboBox fx:id="pickMedicalWorker" prefHeight="25.0" maxWidth="300" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+         <!-- Cena -->
+         <Label text="Wybierz cenę:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+         <HBox spacing="10" alignment="CENTER_LEFT" GridPane.rowIndex="4" GridPane.columnIndex="1">
+            <TextField fx:id="priceTextValue" promptText="0.00" prefWidth="80" maxWidth="100"/>
+            <Label fx:id="priceValue" text="0"/>
+         </HBox>
+
+         <!-- Suwak ceny -->
+         <Slider fx:id="pickPrice"
+                 majorTickUnit="100.0" max="1000.0"
+                 showTickLabels="true" showTickMarks="true"
+                 maxWidth="300.0"
+                 GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+         <!-- Data -->
+         <Label text="Wybierz datę i godzinę:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+         <DatePicker fx:id="pickDate" prefWidth="300.0" maxWidth="300.0" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+         <!-- Godzina -->
+         <Label text="Godzina:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+         <TextField fx:id="pickTime" promptText="12:00" prefWidth="100" maxWidth="100" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+         <!-- Zatwierdź -->
+         <Button fx:id="saveVisit" text="Zatwierdź" maxWidth="200"
+                 GridPane.rowIndex="8" GridPane.columnIndex="1"
+                 GridPane.halignment="RIGHT"/>
+
+         <!-- Ostrzeżenie -->
+         <Label fx:id="warning"
+                text="Uwaga! Pacjent jest niepełnoletni - wymagana obecność rodzica"
+                textFill="RED" visible="false"
+                GridPane.rowIndex="9" GridPane.columnIndex="1">
+            <font>
+               <Font name="System Bold" size="12.0"/>
+            </font>
+         </Label>
+
+      </GridPane>
+   </center>
+</BorderPane>
